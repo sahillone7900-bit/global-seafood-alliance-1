@@ -1,0 +1,427 @@
+{
+  "entities": {
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global platform configuration, UPI channels, branding, and feature switchboard settings (excludes admin secret password).",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "upiId": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "upiMerchantName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "upiChannels": { "type": "array" },
+        "inviteLinkDomain": { "type": "string", "maxLength": 200 },
+        "supportWhatsapp": { "type": "string", "maxLength": 60 },
+        "telegramSupport": { "type": "string", "maxLength": 200 },
+        "telegramChannel": { "type": "string", "maxLength": 200 },
+        "withdrawalFeePercent": { "type": "number" },
+        "withdrawalTime": { "type": "string", "maxLength": 100 },
+        "withdrawalStartTime": { "type": "string", "maxLength": 10 },
+        "withdrawalEndTime": { "type": "string", "maxLength": 10 },
+        "withdrawalHoursStrict": { "type": "boolean" },
+        "minWithdrawal": { "type": "number" },
+        "maxWithdrawal": { "type": "number" },
+        "dailyWithdrawalLimit": { "type": "number" },
+        "dailyWithdrawalMaxAmount": { "type": "number" },
+        "withdrawalsPaused": { "type": "boolean" },
+        "welcomeBonus": { "type": "number" },
+        "announcementText": { "type": "string", "maxLength": 500 },
+        "announcementNotices": { "type": "array" },
+        "levelBPercent": { "type": "number" },
+        "levelCPercent": { "type": "number" },
+        "levelDPercent": { "type": "number" },
+        "dailyCheckInReward": { "type": "number" },
+        "weeklySalaryAmount": { "type": "number" },
+        "weeklySalaryTarget": { "type": "number" },
+        "monthlySalaryAmount": { "type": "number" },
+        "monthlySalaryTarget": { "type": "number" },
+        "nextWeeklySalaryDate": { "type": "string", "maxLength": 30 },
+        "nextWeeklySalaryAmount": { "type": "number" },
+        "nextMonthlySalaryDate": { "type": "string", "maxLength": 30 },
+        "nextMonthlySalaryAmount": { "type": "number" },
+        "pdfGuideNote": { "type": "string", "maxLength": 500 },
+        "maintenanceMode": { "type": "boolean" },
+        "requireKycForWithdraw": { "type": "boolean" },
+        "requirePlanForWithdraw": { "type": "boolean" },
+        "autoApproveDeposits": { "type": "boolean" },
+        "pausePlanPurchases": { "type": "boolean" },
+        "zeroWithdrawalTax": { "type": "boolean" },
+        "doubleCheckInBonus": { "type": "boolean" },
+        "showDailyCheckIn": { "type": "boolean" },
+        "showWelcomeOffer": { "type": "boolean" },
+        "showGiftCode": { "type": "boolean" },
+        "showDownloadPdf": { "type": "boolean" },
+        "showSupport": { "type": "boolean" },
+        "showPlanReferralRewards": { "type": "boolean" },
+        "showFlashOffer": { "type": "boolean" },
+        "flashOfferBadge": { "type": "string", "maxLength": 100 },
+        "flashOfferTitle": { "type": "string", "maxLength": 160 },
+        "flashOfferSubtitle": { "type": "string", "maxLength": 400 },
+        "flashOfferButtonText": { "type": "string", "maxLength": 60 },
+        "showPromoPopup": { "type": "boolean" },
+        "promoPopupTitle": { "type": "string", "maxLength": 160 },
+        "promoPopupMessage": { "type": "string", "maxLength": 600 },
+        "showUrgentAlert": { "type": "boolean" },
+        "urgentAlertText": { "type": "string", "maxLength": 400 },
+        "showEventBanner": { "type": "boolean" },
+        "eventBannerTitle": { "type": "string", "maxLength": 160 },
+        "eventBannerSubtitle": { "type": "string", "maxLength": 400 },
+        "showCommunityCard": { "type": "boolean" },
+        "showRechargeBonus": { "type": "boolean" },
+        "rechargeBonusPercent": { "type": "number" },
+        "userPanelTheme": { "type": "string", "enum": ["light", "dark"] },
+        "userPanelBg": { "type": "string", "maxLength": 40 },
+        "userPanelBgImage": { "type": "string", "maxLength": 350000 },
+        "appLogoUrl": { "type": "string", "maxLength": 200000 },
+        "heroBannerUrl": { "type": "string", "maxLength": 350000 },
+        "walletBannerUrl": { "type": "string", "maxLength": 350000 },
+        "teamBannerUrl": { "type": "string", "maxLength": 350000 },
+        "plansBannerUrl": { "type": "string", "maxLength": 350000 },
+        "showLeaderboard": { "type": "boolean" },
+        "showPayoutFeed": { "type": "boolean" },
+        "showSupportTickets": { "type": "boolean" },
+        "showVipSystem": { "type": "boolean" },
+        "vipLevels": { "type": "array" },
+        "showLuckySpin": { "type": "boolean" },
+        "luckySpinRewards": { "type": "array" },
+        "showCustomNotifications": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appName", "upiId", "upiMerchantName", "withdrawalFeePercent", "minWithdrawal", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private member account profile and wallet balances (strictly PII isolated to ownerUid or admin).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userCode": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 24 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "pattern": "^[0-9]{10,15}$", "maxLength": 15 },
+        "phoneHash": { "type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64 },
+        "password": { "type": "string", "maxLength": 128 },
+        "avatarUrl": { "type": "string", "maxLength": 200000 },
+        "city": { "type": "string", "maxLength": 80 },
+        "inviteCode": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 24 },
+        "referredBy": { "type": "string", "maxLength": 64 },
+        "rechargeBalance": { "type": "number" },
+        "withdrawableBalance": { "type": "number" },
+        "todayIncome": { "type": "number" },
+        "todayIncomeDate": { "type": "string", "maxLength": 20 },
+        "teamIncome": { "type": "number" },
+        "totalIncome": { "type": "number" },
+        "totalDeposits": { "type": "number" },
+        "totalBankPayouts": { "type": "number" },
+        "weeklySalaryEarned": { "type": "number" },
+        "monthlySalaryEarned": { "type": "number" },
+        "lastWeeklySalaryDate": { "type": "string", "maxLength": 20 },
+        "lastMonthlySalaryDate": { "type": "string", "maxLength": 20 },
+        "weeklySalaryUnlocked": { "type": "boolean" },
+        "monthlySalaryUnlocked": { "type": "boolean" },
+        "firstPlanBonusClaimed": { "type": "boolean" },
+        "pushNotifications": { "type": "boolean" },
+        "smsNotifications": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["English", "Hindi"] },
+        "role": { "type": "string", "enum": ["user"] },
+        "isBlocked": { "type": "boolean" },
+        "kycStatus": { "type": "string", "enum": ["unverified", "pending", "verified", "rejected"] },
+        "kycFullName": { "type": "string", "maxLength": 100 },
+        "kycDocumentId": { "type": "string", "maxLength": 40 },
+        "lastCheckInDate": { "type": "string", "maxLength": 20 },
+        "lastLuckySpinDate": { "type": "string", "maxLength": 20 },
+        "luckySpinCredits": { "type": "number" },
+        "createdAt": { "type": "string", "maxLength": 32 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "userCode", "name", "displayName", "phone", "inviteCode", "rechargeBalance", "withdrawableBalance", "role", "createdAt", "updatedAt"]
+    },
+    "InviteCodeLookup": {
+      "title": "InviteCodeLookup",
+      "description": "Non-PII lookup mapping invitation codes and userCodes to owner UID and display name for cross-device referrals.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 24 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "userCode": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 24 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "uplineOwnerUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "ownerUid", "userId", "userCode", "displayName", "uplineOwnerUids", "createdAt"]
+    },
+    "PhoneDirectoryEntry": {
+      "title": "PhoneDirectoryEntry",
+      "description": "Hashed mobile number index (no plaintext PII) preventing duplicate phone registration across devices.",
+      "type": "object",
+      "properties": {
+        "phoneHash": { "type": "string", "pattern": "^[a-f0-9]{64}$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["phoneHash", "ownerUid", "userId", "createdAt"]
+    },
+    "TeamReferral": {
+      "title": "TeamReferral",
+      "description": "Non-PII referral edge linking invited members to uplines (Levels B/C/D) so inviters see new signups from other phones in real time.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "inviterOwnerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "inviterUserId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "uplineOwnerUids": { "type": "array" },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "userCode": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 24 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "joinedAt": { "type": "string", "maxLength": 32 },
+        "isActive": { "type": "boolean" },
+        "invested": { "type": "number" },
+        "earned": { "type": "number" },
+        "planNames": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "inviterOwnerUid", "inviterUserId", "uplineOwnerUids", "userId", "userCode", "name", "joinedAt", "isActive", "invested", "earned", "planNames", "createdAt", "updatedAt"]
+    },
+    "InvestmentPlan": {
+      "title": "InvestmentPlan",
+      "description": "Orchard investment plan catalog item managed by Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "price": { "type": "number" },
+        "dailyIncome": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "durationUnit": { "type": "string", "enum": ["days", "hours"] },
+        "tier": { "type": "string", "enum": ["popular", "sweet", "premium", "plants", "fixed"] },
+        "imageUrl": { "type": "string", "maxLength": 300000 },
+        "svgKey": { "type": "string", "enum": ["banana", "apple", "dragon", "rambutan", "pineapple"] },
+        "description": { "type": "string", "maxLength": 600 },
+        "referralMilestones": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "isSoldOut": { "type": "boolean" },
+        "purchaseLimit": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "price", "dailyIncome", "durationDays", "tier", "svgKey", "description", "referralMilestones", "isActive", "updatedAt"]
+    },
+    "UserInvestment": {
+      "title": "UserInvestment",
+      "description": "Purchased plan instance owned by a member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "planId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "planName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "price": { "type": "number" },
+        "dailyIncome": { "type": "number" },
+        "durationDays": { "type": "number" },
+        "durationUnit": { "type": "string", "enum": ["days", "hours"] },
+        "isFixedPlan": { "type": "boolean" },
+        "daysCredited": { "type": "number" },
+        "totalEarned": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "userId", "planId", "planName", "price", "dailyIncome", "durationDays", "daysCredited", "totalEarned", "status", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Deposit, withdrawal, or bonus/yield ledger entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "category": { "type": "string", "enum": ["deposit", "withdrawal", "other_income"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "fee": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "reference": { "type": "string", "maxLength": 200 },
+        "bankDetails": { "type": "object" },
+        "salaryPeriod": { "type": "string", "enum": ["weekly", "monthly"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "success", "failed"] },
+        "createdAt": { "type": "string", "maxLength": 48 },
+        "createdDate": { "type": "string", "maxLength": 20 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "userId", "category", "title", "amount", "fee", "netAmount", "reference", "status", "createdAt", "updatedAt"]
+    },
+    "BankAccount": {
+      "title": "BankAccount",
+      "description": "Saved member bank payout account (strictly PII isolated).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "holderName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "accountNumber": { "type": "string", "pattern": "^[0-9]{6,16}$", "maxLength": 16 },
+        "ifscCode": { "type": "string", "pattern": "^[A-Z0-9]{11}$", "maxLength": 11 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "userId", "bankName", "holderName", "accountNumber", "ifscCode", "createdAt"]
+    },
+    "GiftCodeItem": {
+      "title": "GiftCodeItem",
+      "description": "Promotional gift code configuration managed by Admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 32 },
+        "rewardAmount": { "type": "number" },
+        "distributionMode": { "type": "string", "enum": ["fixed", "random"] },
+        "minReward": { "type": "number" },
+        "maxReward": { "type": "number" },
+        "maxUses": { "type": "number" },
+        "usedBy": { "type": "array" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "rewardAmount", "maxUses", "usedBy", "isActive", "updatedAt"]
+    },
+    "GiftRedemption": {
+      "title": "GiftRedemption",
+      "description": "Record of a gift code redeemed by a member.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "code": { "type": "string", "pattern": "^[A-Z0-9_\\-]+$", "maxLength": 32 },
+        "amount": { "type": "number" },
+        "redeemedAt": { "type": "string", "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "userId", "code", "amount", "redeemedAt", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "System broadcast or user-targeted notification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "timestamp": { "type": "string", "maxLength": 48 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "userId", "title", "message", "timestamp", "read", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Customer support conversation ticket between user and admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "ownerUid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "userId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "referenceCode": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["open", "replied", "resolved"] },
+        "messages": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 48 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "userId", "subject", "status", "messages", "createdAt", "updatedAt"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable admin audit log entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 64 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 400 },
+        "timestamp": { "type": "string", "maxLength": 48 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "detail", "timestamp", "createdAt"]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted Firestore admin allowlist record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/appConfig/{docId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Global platform configuration (docId: settings)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private member accounts and wallet balances."
+    },
+    "/inviteCodes/{code}": {
+      "schema": { "$ref": "#/entities/InviteCodeLookup" },
+      "description": "Publicly resolvable invite code to sponsor mapping without PII."
+    },
+    "/phoneDirectory/{phoneHash}": {
+      "schema": { "$ref": "#/entities/PhoneDirectoryEntry" },
+      "description": "Hashed mobile lookup to prevent duplicate numbers across devices."
+    },
+    "/teamReferrals/{refId}": {
+      "schema": { "$ref": "#/entities/TeamReferral" },
+      "description": "Level B/C/D referral records synced across devices."
+    },
+    "/plans/{planId}": {
+      "schema": { "$ref": "#/entities/InvestmentPlan" },
+      "description": "Investment plans catalog."
+    },
+    "/investments/{invId}": {
+      "schema": { "$ref": "#/entities/UserInvestment" },
+      "description": "Active and completed member investments."
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Deposits, withdrawals, and yield ledger."
+    },
+    "/banks/{bankId}": {
+      "schema": { "$ref": "#/entities/BankAccount" },
+      "description": "Saved member bank payout accounts."
+    },
+    "/giftCodes/{code}": {
+      "schema": { "$ref": "#/entities/GiftCodeItem" },
+      "description": "Redeemable gift codes."
+    },
+    "/redemptions/{redemptionId}": {
+      "schema": { "$ref": "#/entities/GiftRedemption" },
+      "description": "Gift code redemptions by members."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Broadcast and user notifications."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support tickets and replies."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Admin activity audit logs."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Trusted admin role records."
+    }
+  }
+}

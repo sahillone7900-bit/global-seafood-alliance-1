@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* User Panel Dark Mode (controlled from Admin Panel) */
+.fruitgo-user-dark {
+  color-scheme: dark;
+  color: #f1f5f9;
+}
+
+.fruitgo-user-dark .bg-white {
+  background-color: #111827 !important;
+}
+
+.fruitgo-user-dark .bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.96) !important;
+}
+
+.fruitgo-user-dark .qr-safe-white {
+  background-color: #ffffff !important;
+}
+
+.fruitgo-user-dark .bg-slate-50,
+.fruitgo-user-dark .bg-slate-50\/40,
+.fruitgo-user-dark .bg-slate-50\/70,
+.fruitgo-user-dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+.fruitgo-user-dark .hover\:bg-slate-50:hover,
+.fruitgo-user-dark .hover\:bg-slate-100:hover {
+  background-color: #1f2937 !important;
+}
+
+.fruitgo-user-dark .bg-rose-50,
+.fruitgo-user-dark .bg-rose-50\/20,
+.fruitgo-user-dark .bg-rose-50\/50,
+.fruitgo-user-dark .bg-rose-50\/70,
+.fruitgo-user-dark .bg-rose-100 {
+  background-color: rgba(190, 18, 60, 0.16) !important;
+}
+
+.fruitgo-user-dark .bg-amber-50,
+.fruitgo-user-dark .bg-amber-50\/60,
+.fruitgo-user-dark .bg-amber-50\/70,
+.fruitgo-user-dark .bg-amber-100 {
+  background-color: rgba(217, 119, 6, 0.16) !important;
+}
+
+.fruitgo-user-dark .bg-emerald-50,
+.fruitgo-user-dark .bg-emerald-50\/50,
+.fruitgo-user-dark .bg-emerald-50\/60 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+.fruitgo-user-dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.14) !important;
+}
+
+.fruitgo-user-dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.14) !important;
+}
+
+.fruitgo-user-dark .border-slate-100,
+.fruitgo-user-dark .border-slate-200,
+.fruitgo-user-dark .border-slate-200\/80,
+.fruitgo-user-dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+.fruitgo-user-dark .border-rose-100,
+.fruitgo-user-dark .border-rose-100\/80,
+.fruitgo-user-dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+
+.fruitgo-user-dark .border-amber-100,
+.fruitgo-user-dark .border-amber-200,
+.fruitgo-user-dark .border-amber-200\/70,
+.fruitgo-user-dark .border-amber-200\/80,
+.fruitgo-user-dark .border-amber-300 {
+  border-color: rgba(251, 191, 36, 0.3) !important;
+}
+
+.fruitgo-user-dark .border-emerald-200,
+.fruitgo-user-dark .border-emerald-300 {
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}
+
+.fruitgo-user-dark .divide-slate-100 > :not(:last-child),
+.fruitgo-user-dark .divide-slate-200 > :not(:last-child) {
+  border-color: #1e293b !important;
+}
+
+.fruitgo-user-dark .text-slate-900,
+.fruitgo-user-dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+.fruitgo-user-dark .text-slate-700,
+.fruitgo-user-dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.fruitgo-user-dark .text-slate-500,
+.fruitgo-user-dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.fruitgo-user-dark .text-\[\#4a0413\] {
+  color: #fda4af !important;
+}
+
+.fruitgo-user-dark .text-rose-700,
+.fruitgo-user-dark .text-rose-800,
+.fruitgo-user-dark .text-rose-900 {
+  color: #fda4af !important;
+}
+
+.fruitgo-user-dark .text-amber-700,
+.fruitgo-user-dark .text-amber-800,
+.fruitgo-user-dark .text-amber-900,
+.fruitgo-user-dark .text-amber-950 {
+  color: #fde68a !important;
+}
+
+.fruitgo-user-dark .text-emerald-700,
+.fruitgo-user-dark .text-emerald-800,
+.fruitgo-user-dark .text-emerald-950 {
+  color: #6ee7b7 !important;
+}
+
+.fruitgo-user-dark .text-sky-900 {
+  color: #7dd3fc !important;
+}
+
+.fruitgo-user-dark .text-indigo-900 {
+  color: #a5b4fc !important;
+}
+
+.fruitgo-user-dark input,
+.fruitgo-user-dark select,
+.fruitgo-user-dark textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+.fruitgo-user-dark input::placeholder,
+.fruitgo-user-dark textarea::placeholder {
+  color: #64748b !important;
+}
+
